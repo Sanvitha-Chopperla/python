@@ -1,0 +1,30 @@
+<!-- base.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}My Website{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  </head>
+  <body>
+    <nav style="background-color: darkblue; color: white; padding: 10px">
+      <a href="{% url 'home' %}" style="color: white; margin-right: 15px"
+        >Home</a
+      >
+      <a href="{% url 'colleges' %}" style="color: white; margin-right: 15px"
+        >Colleges</a
+      >
+      <a href="{% url 'students' %}" style="color: white; margin-right: 15px"
+        >Students</a
+      >
+      <a href="{% url 'address' %}" style="color: white">Address</a>
+    </nav>
+
+    <div>
+      {% block content %}
+      <!-- Page specific content goes here -->
+      {% endblock %}
+    </div>
+  </body>
+</html>
